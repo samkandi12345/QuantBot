@@ -1,0 +1,8 @@
+pandas
+streamlit
+yfinance
+certifi
+xgboost
+scikit-learn
+joblib
+tqdm

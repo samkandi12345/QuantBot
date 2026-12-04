@@ -1,0 +1,25 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Downloaded market data and generated research artifacts
+data_cache/
+outputs/
+logs/
+kanditrades_analysis.csv
+dashboard_launch.log
+
+# Locally trained model binaries (the app can retrain these)
+models/*.pkl
+
+# Editor and operating system files
+.DS_Store
+.vscode/
