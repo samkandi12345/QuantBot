@@ -75,7 +75,7 @@ class BenchmarkTests(unittest.TestCase):
             },
             index=dates,
         )
-        market = Market({}, index_data)
+        market = Market({}, index_data, total_return_index_data=index_data)
 
         bench = market.benchmark_return(dates[10], dates[90])
         expected = ((index_data["Close"].iloc[90] - index_data["Close"].iloc[10])

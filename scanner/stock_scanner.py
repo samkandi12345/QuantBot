@@ -21,6 +21,9 @@ import config.settings as settings
 from data.nifty50_history import price_data_symbol
 
 
+NIFTYINDICES_USER_AGENT = "KandiTrades/1.0 (NIFTY 50 research client)"
+
+
 class StockScanner:
     """
     Downloads Indian equity OHLCV data from Yahoo Finance, with an
@@ -330,13 +333,7 @@ class StockScanner:
         opener.open(
             urllib.request.Request(
                 "https://www.niftyindices.com/reports/historical-data",
-                headers={
-                    "User-Agent": (
-                        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                        "AppleWebKit/537.36 (KHTML, like Gecko) "
-                        "Chrome/131.0.0.0 Safari/537.36"
-                    )
-                },
+                headers={"User-Agent": NIFTYINDICES_USER_AGENT},
             ), timeout=30,
         ).close()
         rows = []
@@ -347,11 +344,7 @@ class StockScanner:
             "Origin": "https://www.niftyindices.com",
             "X-Requested-With": "XMLHttpRequest",
             "Referer": "https://www.niftyindices.com/reports/historical-data",
-            "User-Agent": (
-                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/131.0.0.0 Safari/537.36"
-            ),
+            "User-Agent": NIFTYINDICES_USER_AGENT,
         }
         while chunk_start <= end_date:
             # The public report form enforces a maximum one-year date span.

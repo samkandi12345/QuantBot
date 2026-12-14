@@ -5,6 +5,14 @@ or with `python main.py` scans the NIFTY 50 research universe, evaluates
 available strategies across four walk-forward folds, exports the results, and
 asks whether you want to open the local dashboard.
 
+> **Research and education only.** This project is not investment advice or a
+> recommendation to buy, sell, or hold any security. It is provided without
+> warranty; verify data and results independently before making decisions.
+
+The project is distributed under the [MIT License](LICENSE). The license
+covers this repository's code, not third-party data, model weights, or other
+materials, which retain their respective terms.
+
 Strategies and folds run in sequence. The 81 parameter combinations within
 each fold are evaluated in a process pool capped at four workers. Numerical
 libraries are limited to one thread per worker to prevent nested thread
@@ -61,6 +69,12 @@ dates use technical scoring. Training metrics do not establish profitability.
 - New Yahoo downloads explicitly use adjusted OHLCV. A cache is used only if
   its sidecar records `auto_adjust=True` and a matching SHA-256 digest; older
   cache files are refreshed before research.
+- NIFTY 50 TRI history is retrieved from an unofficial, undocumented
+  `niftyindices.com` endpoint that may change or stop working without notice.
+  NSE's [website terms](https://www.nseindia.com/static/nse-terms-of-use)
+  restrict automated collection and reuse; NSE Indices describes index data
+  as a paid subscription service. Confirm that your use is permitted and
+  obtain any needed permission. This project grants no rights to that data.
 - Research excludes trades and ML labels crossing the known Tata Motors
   demerger window. The run audit verifies price-adjustment provenance for
   every stock and the benchmark.

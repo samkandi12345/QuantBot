@@ -46,6 +46,13 @@ from train_ml_model import train_ml_model
 
 
 DASHBOARD_PORT = 8501
+DASHBOARD_ADDRESS = "127.0.0.1"
+
+
+def _dashboard_command(port):
+    return [sys.executable, "-m", "streamlit", "run", "dashboard.py",
+            "--server.address", DASHBOARD_ADDRESS,
+            "--server.port", str(port), "--server.headless", "true"]
 
 
 def parse_args():
@@ -119,7 +126,7 @@ def run_dashboard_until_stopped(open_browser=False, console_progress=None):
     port = DASHBOARD_PORT
     while _dashboard_port_in_use(port):
         port += 1
-    url = f"http://localhost:{port}"
+    url = f"http://{DASHBOARD_ADDRESS}:{port}"
 
     project_root = os.path.dirname(os.path.abspath(__file__))
     log_path = os.path.join(project_root, "dashboard_launch.log")
@@ -127,8 +134,7 @@ def run_dashboard_until_stopped(open_browser=False, console_progress=None):
     try:
         log_file = open(log_path, "w", encoding="utf-8")
         process = subprocess.Popen(
-            [sys.executable, "-m", "streamlit", "run", "dashboard.py",
-             "--server.port", str(port), "--server.headless", "true"],
+            _dashboard_command(port),
             cwd=project_root,
             stdout=log_file,
             stderr=subprocess.STDOUT,
