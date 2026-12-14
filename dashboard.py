@@ -1,4 +1,4 @@
-"""Local Streamlit dashboard for the latest KandiTrades scan export."""
+"""Local Streamlit dashboard for the latest QuantBot scan export."""
 
 from pathlib import Path
 
@@ -16,8 +16,12 @@ NUMERIC_COLUMNS = ["Rank", "Close", "SMA", "EMA", "RSI", "MACD", "Signal", "Hist
 
 
 def market_files():
-    """Path to the consolidated Indian scan and research export."""
-    return {"analysis": PROJECT_ROOT / "kanditrades_analysis.csv"}
+    """Path to the consolidated QuantBot research export."""
+    analysis = PROJECT_ROOT / "quantbot_analysis.csv"
+    legacy_analysis = PROJECT_ROOT / "kanditrades_analysis.csv"
+    if not analysis.exists() and legacy_analysis.exists():
+        analysis = legacy_analysis
+    return {"analysis": analysis}
 
 
 @st.cache_data
@@ -218,7 +222,7 @@ def research_section(analysis_file: Path) -> None:
         st.line_chart(equity.set_index("Date")[[c for c in ["Equity", "Benchmark Equity"] if c in equity]])
 
 
-st.set_page_config(page_title="KandiTrades Dashboard", page_icon="📈", layout="wide")
+st.set_page_config(page_title="QuantBot Dashboard", page_icon="📈", layout="wide")
 # Auto-refresh the browser tab periodically so results published by a
 # fresh `python main.py` run show up without
 # the user needing to manually hit refresh. This is a lightweight
@@ -233,7 +237,7 @@ st.markdown("""<style>
 .ticker-card.up { background: #123d32; color: #a7f3d0; } .ticker-card.down { background: #4a1d2a; color: #fecdd3; }
 @keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 </style>""", unsafe_allow_html=True)
-st.title("KandiTrades Dashboard")
+st.title("QuantBot Dashboard")
 
 if "view" not in st.session_state:
     st.session_state.view = "home"

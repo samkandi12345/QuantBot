@@ -1,4 +1,4 @@
-# KandiTrades
+# QuantBot
 
 India-only market research and stock scanning. Running `main.py` in VS Code
 or with `python main.py` scans the NIFTY 50 research universe, evaluates
@@ -51,7 +51,7 @@ After research, answer `y` or `n` in the terminal. The default is `n`.
    available to warm up indicators, while parameter selection and evaluation
    use only eligible dates.
 4. Combine scan results, every parameter combination, folds, strategy
-   summaries, trades, and diagnostics into `kanditrades_analysis.csv`.
+   summaries, trades, and diagnostics into `quantbot_analysis.csv`.
    Folds without qualifying parameters are counted as cash periods and
    labeled in the fold results. Each run is archived with a manifest and audit.
 5. Ask whether to start the India-only Streamlit dashboard.

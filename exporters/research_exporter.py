@@ -34,7 +34,7 @@ class ResearchExporter:
 
     def _export_summary(self, strategy_runs, suffix=""):
 
-        with open(f"kanditrades_strategy_summary{suffix}.csv", "w", newline="") as file:
+        with open(f"quantbot_strategy_summary{suffix}.csv", "w", newline="") as file:
             writer = csv.writer(file)
             writer.writerow([
                 "Strategy", "Description", "Return %", "CAGR %", "Sharpe",
@@ -82,7 +82,7 @@ class ResearchExporter:
 
     def _export_equity_curves(self, strategy_runs, market, suffix=""):
 
-        with open(f"kanditrades_equity_curve{suffix}.csv", "w", newline="") as file:
+        with open(f"quantbot_equity_curve{suffix}.csv", "w", newline="") as file:
             writer = csv.writer(file)
             writer.writerow([
                 "Strategy", "Date", "Equity", "Drawdown %", "NIFTY 50 TRI Equity"
@@ -137,7 +137,7 @@ class ResearchExporter:
 
     def _export_fold_results(self, strategy_runs, suffix=""):
 
-        with open(f"kanditrades_fold_results{suffix}.csv", "w", newline="") as file:
+        with open(f"quantbot_fold_results{suffix}.csv", "w", newline="") as file:
             writer = csv.writer(file)
             writer.writerow([
                 "Strategy", "Fold", "Fold Status", "Fold Note",
@@ -189,7 +189,7 @@ class ResearchExporter:
 
     def _export_trade_diagnostics(self, strategy_runs, market, suffix=""):
         """Export fills and holding lengths to investigate early losses."""
-        with open(f"kanditrades_trade_diagnostics{suffix}.csv", "w", newline="") as file:
+        with open(f"quantbot_trade_diagnostics{suffix}.csv", "w", newline="") as file:
             writer = csv.writer(file)
             writer.writerow([
                 "Strategy", "Fold", "Symbol", "Signal Date", "Buy Date", "Sell Date",
@@ -214,7 +214,7 @@ class ResearchExporter:
     def _export_exit_regime_summary(self, strategy_runs, market, suffix=""):
         """Write a compact realized-trade breakdown by exit and entry regime."""
         rows = exit_regime_summary(strategy_runs, market)
-        with open(f"kanditrades_exit_diagnostics{suffix}.csv", "w", newline="") as file:
+        with open(f"quantbot_exit_diagnostics{suffix}.csv", "w", newline="") as file:
             columns = [
                 "Strategy", "Fold", "Exit Reason", "Entry Regime", "Trade Count",
                 "Win Rate %", "Average Gross Return %", "Average Net Return %",
@@ -232,7 +232,7 @@ class ResearchExporter:
     def _export_cost_sensitivity(self, strategy_runs, suffix=""):
         """Export fee stress scenarios with gross fills held fixed."""
         rows = cost_sensitivity_rows(strategy_runs)
-        with open(f"kanditrades_cost_sensitivity{suffix}.csv", "w", newline="") as file:
+        with open(f"quantbot_cost_sensitivity{suffix}.csv", "w", newline="") as file:
             columns = [
                 "Strategy", "Other Charges Multiplier", "Brokerage Rate",
                 "Slippage BPS Per Side", "Brokerage Charges", "Other Modeled Charges",
@@ -248,7 +248,7 @@ class ResearchExporter:
 
     def _export_parameter_robustness(self, strategy_runs, suffix=""):
 
-        with open(f"kanditrades_parameter_robustness{suffix}.csv", "w", newline="") as file:
+        with open(f"quantbot_parameter_robustness{suffix}.csv", "w", newline="") as file:
             writer = csv.writer(file)
             writer.writerow([
                 "Strategy", "Fold", "Stop Loss", "Take Profit", "Buy Threshold",

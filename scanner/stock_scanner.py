@@ -21,7 +21,7 @@ import config.settings as settings
 from data.nifty50_history import price_data_symbol
 
 
-NIFTYINDICES_USER_AGENT = "KandiTrades/1.0 (NIFTY 50 research client)"
+NIFTYINDICES_USER_AGENT = "QuantBot/1.0 (NIFTY 50 research client)"
 
 
 class StockScanner:

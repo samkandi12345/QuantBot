@@ -5,18 +5,18 @@ from pathlib import Path
 
 
 EXPORTS = {
-    "scan": "kanditrades_results.csv",
-    "strategy_summary": "kanditrades_strategy_summary.csv",
-    "equity_curve": "kanditrades_equity_curve.csv",
-    "fold_results": "kanditrades_fold_results.csv",
-    "parameter_combinations": "kanditrades_parameter_robustness.csv",
-    "trades": "kanditrades_trade_diagnostics.csv",
-    "exit_diagnostics": "kanditrades_exit_diagnostics.csv",
-    "cost_sensitivity": "kanditrades_cost_sensitivity.csv",
+    "scan": "quantbot_results.csv",
+    "strategy_summary": "quantbot_strategy_summary.csv",
+    "equity_curve": "quantbot_equity_curve.csv",
+    "fold_results": "quantbot_fold_results.csv",
+    "parameter_combinations": "quantbot_parameter_robustness.csv",
+    "trades": "quantbot_trade_diagnostics.csv",
+    "exit_diagnostics": "quantbot_exit_diagnostics.csv",
+    "cost_sensitivity": "quantbot_cost_sensitivity.csv",
 }
 
 
-def consolidate_analysis_csv(output_path="kanditrades_analysis.csv"):
+def consolidate_analysis_csv(output_path="quantbot_analysis.csv"):
     """Merge scan and research tables, tagging each row with its dataset."""
     output_path = Path(output_path)
     sources = [(dataset, output_path.parent / name) for dataset, name in EXPORTS.items()]

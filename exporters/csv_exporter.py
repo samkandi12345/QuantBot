@@ -4,7 +4,7 @@ from config.markets import INDIA
 
 class CSVExporter:
 
-    def export(self, stocks, filename="kanditrades_results.csv", market_config=INDIA):
+    def export(self, stocks, filename="quantbot_results.csv", market_config=INDIA):
 
         with open(filename, "w", newline="") as file:
 

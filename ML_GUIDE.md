@@ -2,7 +2,7 @@
 
 ## One-button run
 
-Open the `KandiTrades` folder in VS Code, open `main.py`, then click **Run
+Open the `QuantBot` folder in VS Code, open `main.py`, then click **Run
 Python File** (the play button at the top right). The same entry point runs
 the complete India research pipeline. It checks the India model first and
 trains it automatically if the saved model is missing or uses an unsupported

@@ -57,7 +57,7 @@ def _dashboard_command(port):
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Run the complete India-only KandiTrades research pipeline."
+        description="Run the complete India-only QuantBot research pipeline."
     )
     return parser.parse_args()
 
@@ -265,12 +265,12 @@ def run_india_research(console_progress=None):
     ]
     exporter.export(
         scan_stocks,
-        filename="kanditrades_results.csv",
+        filename="quantbot_results.csv",
         market_config=market_config,
     )
 
     print("\n" + "=" * 60)
-    print(f"KANDITRADES STRATEGY RESEARCH - {market_config.name}")
+    print(f"QUANTBOT STRATEGY RESEARCH - {market_config.name}")
     print("=" * 60)
 
     summaries = []
@@ -518,7 +518,7 @@ def run_india_research(console_progress=None):
     research_run.update(audit=full_audit)
 
     analysis_path = consolidate_analysis_csv(
-        Path(__file__).resolve().parent / "kanditrades_analysis.csv"
+        Path(__file__).resolve().parent / "quantbot_analysis.csv"
     )
 
     # Keep the consolidated analysis table with the run archive.
@@ -590,7 +590,7 @@ def ensure_ml_model(console_progress=None):
 
 def main(console_progress=None):
     print("=" * 60)
-    print("KANDITRADES")
+    print("QUANTBOT")
     print("Market        : India (NIFTY50)")
     print("Research      : all strategies, 4 scheduled folds, sequential order")
     print(f"Optimization  : parallel parameter sweeps, max {settings.MAX_WORKER_PROCESSES} workers")
@@ -624,7 +624,7 @@ if __name__ == "__main__":
     os.chdir(Path(__file__).resolve().parent)
     log_directory = Path(__file__).resolve().parent / "logs"
     log_directory.mkdir(parents=True, exist_ok=True)
-    log_path = log_directory / f"kanditrades_run_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.txt"
+    log_path = log_directory / f"quantbot_run_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.txt"
     terminal = sys.stdout
     succeeded = True
     with log_path.open("w", encoding="utf-8", buffering=1) as log_file:

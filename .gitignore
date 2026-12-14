@@ -14,7 +14,8 @@ env/
 data_cache/
 outputs/
 logs/
-kanditrades_analysis.csv
+quantbot_*.csv
+kanditrades_*.csv
 dashboard_launch.log
 
 # Locally trained model binaries (the app can retrain these)

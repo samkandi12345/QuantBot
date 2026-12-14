@@ -11,7 +11,7 @@
    If training fails, the run stops clearly instead of pretending ML was used.
 4. Wait for the complete India research run to finish. It scans the NIFTY 50
    research universe, evaluates all strategies and combinations across four
-   folds, and writes `kanditrades_analysis.csv`. The terminal then asks if
+   folds, and writes `quantbot_analysis.csv`. The terminal then asks if
    you want to open the dashboard; press Enter or type `n` to keep it closed.
 
 The run has no quick, partial, scan-only, market, strategy, or worker-count
